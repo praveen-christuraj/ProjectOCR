@@ -1,0 +1,25 @@
+services:
+  documind:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        INSTALL_PADDLE: ${INSTALL_PADDLE:-true}
+    image: documind-ocr:latest
+    container_name: documind-ocr
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+    environment:
+      DATA_DIR: /app/data
+      DEFAULT_ENGINE: ${DEFAULT_ENGINE:-auto}
+      DEFAULT_DPI: ${DEFAULT_DPI:-300}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

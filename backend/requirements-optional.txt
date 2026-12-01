@@ -1,0 +1,15 @@
+# Optional heavy engines — install only if you want them.
+# PaddleOCR (PP-OCRv4 + PP-Structure table recognition)
+# NOTE: paddlepaddle is large (~500MB). CPU build:
+paddlepaddle==2.6.2
+paddleocr==2.8.1
+
+# Docling-style structured conversion (layout, MD/JSON export)
+# docling==2.15.0
+
+# OCRmyPDF-style searchable PDF pipeline (needs ghostscript + tesseract)
+# ocrmypdf==16.10.0
+
+# img2table-style DataFrame export
+# img2table==1.3.0
+# pandas==2.2.2
